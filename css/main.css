@@ -1,0 +1,168 @@
+/* PrimeSymmetries - Cyclic Groups Page Styles */
+
+.page-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 0;
+}
+
+.page-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+.page-intro h1 {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.page-intro .symbol {
+  font-family: var(--font-mono);
+  color: var(--color-cyclic);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.page-intro p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Viz sections */
+.viz-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.viz-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.viz-section-header h2 {
+  font-size: 1rem;
+  color: var(--color-cyclic);
+}
+
+.viz-section-body {
+  display: flex;
+  align-items: stretch;
+  min-height: 400px;
+}
+
+.viz-section-body.stacked {
+  flex-direction: column;
+}
+
+.viz-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  position: relative;
+}
+
+.viz-sidebar {
+  width: 280px;
+  border-left: 1px solid var(--border-subtle);
+  padding: var(--space-lg);
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.viz-sidebar h4 {
+  color: var(--color-cyclic);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.viz-sidebar p, .viz-sidebar .info-text {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.viz-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  flex-wrap: wrap;
+}
+
+/* Cayley Table */
+.cayley-table {
+  display: inline-grid;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.cayley-cell {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  transition: background var(--transition-fast);
+}
+
+.cayley-cell.header {
+  background: var(--bg-secondary);
+  color: var(--color-cyclic);
+  font-weight: 600;
+}
+
+.cayley-cell.highlight {
+  background: rgba(78, 205, 196, 0.15);
+}
+
+/* Element info */
+.element-info {
+  font-family: var(--font-mono);
+  color: var(--text-accent);
+  font-size: 1rem;
+  text-align: center;
+  min-height: 1.5em;
+}
+
+/* Subgroup lattice */
+.lattice-node {
+  cursor: pointer;
+}
+
+.lattice-node:hover circle {
+  fill-opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .viz-section-body {
+    flex-direction: column;
+  }
+
+  .viz-sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
